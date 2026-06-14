@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Skalowanie przepisów w pakiecie recipleScaleR</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Skalowanie przepisów w pakiecie
+recipleScaleR</h1>
+
+
+
+<div id="wprowadzenie" class="section level1">
+<h1>Wprowadzenie</h1>
+<p>Pakiet recipleScaleR służy do prostego skalowania przepisów
+kulinarnych oraz przeliczania podstawowych miar kuchennych.</p>
+<p>Może być przydatny wtedy, gdy użytkownik chce:</p>
+<ul>
+<li>przygotować przepis na inną liczbę porcji,</li>
+<li>przeliczyć jednostki na szklanki, łyżki lub łyżeczki,</li>
+<li>przeliczyć miary kuchenne na jednostki</li>
+</ul>
+</div>
+<div id="wczytanie-pakietu" class="section level1">
+<h1>Wczytanie pakietu</h1>
+<p>{r} library(recipleScaleR)</p>
+</div>
+<div id="przykładowe-dane" class="section level1">
+<h1>Przykładowe dane</h1>
+<p>W pakiecie znajdują się dwa przykładowe zbiory danych:</p>
+<ul>
+<li>przepisy_przykladowe — dane używane do funkcji skaluj_przepis() i
+przelicz_miare(),</li>
+<li>przepisy_w_miarach_kuchennych — dane używane do funkcji
+przelicz_na_gramy().</li>
+</ul>
+</div>
+<div id="wczytanie-pakietu-1" class="section level1">
+<h1>Wczytanie pakietu</h1>
+<p>{r} library(recipleScaleR)</p>
+</div>
+<div id="zbiór-danych-przepisy_przykladowe" class="section level1">
+<h1>Zbiór danych: przepisy_przykladowe</h1>
+<p>Pierwszy zbiór danych zawiera przykładowe przepisy z ilościami
+składników zapisanymi głównie w gramach lub mililitrach.</p>
+<p>{r} przepisy_przykladowe</p>
+<p>Sprawdzamy, jakie przepisy znajdują się w tym zbiorze.</p>
+<p>{r} unique(przepisy_przykladowe$przepis)</p>
+</div>
+<div id="skalowanie-przepisu" class="section level1">
+<h1>Skalowanie przepisu</h1>
+<p>Funkcja skaluj_przepis() pozwala przeliczyć ilości składników na inną
+liczbę porcji.</p>
+<p>Wybieramy jeden przepis ze zbioru przepisy_przykladowe.</p>
+<p>{r} przepis &lt;- przepisy_przykladowe[ przepisy_przykladowe<span class="math inline">\(przepis ==
+unique(przepisy_przykladowe\)</span>przepis)[1],]</p>
+<p>przepis</p>
+<p>Skalujemy przepis z 4 porcji na 8 porcji.</p>
+<p>{r} skaluj_przepis( dane = przepis, porcje_bazowe = 4,
+porcje_docelowe = 8 )</p>
+</div>
+<div id="przeliczanie-gramów-na-miary-kuchenne" class="section level1">
+<h1>Przeliczanie gramów na miary kuchenne</h1>
+<p>Funkcja przelicz_miare() przelicza gramy na wybraną miarę kuchenną,
+np. szklanki, łyżki albo łyżeczki.</p>
+<p>{r} przelicz_miare(“maka”, 320, “szklanka”)</p>
+<p>Oznacza to, że 320 gramów mąki to około 2 szklanki.</p>
+<p>{r} przelicz_miare(“cukier”, 26, “lyzka”)</p>
+<p>Oznacza to, że 26 gramów cukru to około 2 łyżki.</p>
+</div>
+<div id="zbiór-danych-przepisy_w_miarach_kuchennych" class="section level1">
+<h1>Zbiór danych: przepisy_w_miarach_kuchennych</h1>
+<p>Drugi zbiór danych zawiera przepisy zapisane w miarach kuchennych,
+takich jak szklanki, łyżki i łyżeczki.</p>
+<p>{r} przepisy_w_miarach_kuchennych</p>
+<p>Ten zbiór danych jest szczególnie przydatny do funkcji
+przelicz_na_gramy().</p>
+<p>Sprawdzamy, jakie przepisy znajdują się w tym zbiorze.</p>
+<p>{r} unique(przepisy_w_miarach_kuchennych$przepis)</p>
+</div>
+<div id="przeliczanie-miar-kuchennych-na-gramy" class="section level1">
+<h1>Przeliczanie miar kuchennych na gramy</h1>
+<p>Funkcja przelicz_na_gramy() działa odwrotnie niż
+przelicz_miare().</p>
+<p>Przykład:</p>
+<p>{r} przelicz_na_gramy(“maka”, 2, “szklanka”)</p>
+<p>{r} przelicz_na_gramy(“kakao”, 3, “lyzka”)</p>
+</div>
+<div id="przeliczenie-całego-przepisu-na-gramy" class="section level1">
+<h1>Przeliczenie całego przepisu na gramy</h1>
+<p>Wybieramy przepis na owsiankę kakaową ze zbioru
+przepisy_w_miarach_kuchennych.</p>
+<p>{r} owsianka &lt;- przepisy_w_miarach_kuchennych[
+przepisy_w_miarach_kuchennych$przepis == “owsianka_kakaowa”,]</p>
+<p>owsianka</p>
+<p>Następnie przeliczamy wszystkie składniki owsianki na gramy.</p>
+<p>{r} wynik_owsianka &lt;- do.call( rbind, mapply( przelicz_na_gramy,
+produkt = owsianka<span class="math inline">\(skladnik,
+    ilosc = owsianka\)</span>ilosc, jednostka = owsianka$jednostka,
+SIMPLIFY = FALSE ) )</p>
+<p>wynik_owsianka</p>
+</div>
+<div id="podsumowanie" class="section level1">
+<h1>Podsumowanie</h1>
+<p>Pakiet recipleScaleR zawiera trzy funkcje i dwa przykładowe zbiory
+danych.</p>
+<p>Funkcje:</p>
+<ul>
+<li>skaluj_przepis() — zmienia ilości składników proporcjonalnie do
+liczby porcji,</li>
+<li>przelicz_miare() — przelicza gramy na miary kuchenne,</li>
+<li>przelicz_na_gramy() — przelicza miary kuchenne na gramy.</li>
+</ul>
+<p>Zbiory danych:</p>
+<ul>
+<li>przepisy_przykladowe — przykładowe przepisy do skalowania i
+przeliczania gramów na miary kuchenne,</li>
+<li>przepisy_w_miarach_kuchennych — przykładowe przepisy zapisane w
+szklankach, łyżkach i łyżeczkach.</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
